@@ -61,8 +61,14 @@ class JsonApiRequest extends FormRequest
      *
      * @return Root
      */
-    public function data()
+    public function data($key = null, $default = null)
     {
+        // Laravel 12 added Illuminate\Http\Request::data($key, $default): delegate keyed calls to it
+        // and keep the original no-argument behaviour (data object tree) otherwise.
+        if (func_num_args() > 0) {
+            return parent::data($key, $default);
+        }
+
         if ( ! $this->rootData) {
             $this->rootData = new Root($this->all());
         }
